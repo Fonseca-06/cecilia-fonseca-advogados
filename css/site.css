@@ -1,0 +1,796 @@
+/* Site Cecília Fonseca Advogados: CSS puro */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../fonts/playfair-display.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --creme: #f4efe8;
+  --areia: #e9ded0;
+  --carvao: #141414;
+  --cinza: #55555c;
+  --vermelho: #a01228; /* só botões e links */
+  --vermelho-escuro: #6e0d1c;
+  --linha: #cfc2b1;
+  --linha-escura: #45403b;
+  --claro: #cfc8bf;
+  --titulo: 'Playfair Display', Georgia, serif;
+  --corpo: 'Inter', system-ui, sans-serif;
+  --respiro: clamp(64px, 10vw, 136px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--carvao);
+  font: 400 1.0625rem/1.65 var(--corpo);
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  line-height: 1.08;
+}
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+h1,
+h2,
+h3,
+p,
+li,
+dt,
+dd,
+summary,
+label,
+.botao {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+p {
+  margin: 0 0 1em;
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+p:last-child {
+  margin-bottom: 0;
+}
+a {
+  color: var(--vermelho);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--vermelho-escuro);
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--vermelho);
+  outline-offset: 3px;
+}
+ul,
+ol,
+dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.caixa {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+.secao {
+  padding-block: var(--respiro);
+}
+.areia {
+  background: var(--areia);
+}
+.intro {
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  color: var(--cinza);
+}
+.escuro {
+  background: var(--carvao);
+  color: var(--creme);
+}
+.escuro a:not(.botao) {
+  color: var(--creme);
+}
+.escuro .intro {
+  color: var(--claro);
+}
+.escuro :focus-visible {
+  outline-color: var(--creme);
+}
+.pular {
+  position: absolute;
+  left: -999px;
+}
+.pular:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 30;
+  background: #fff;
+  padding: 12px 16px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 24px;
+  background: var(--vermelho);
+  color: #fff;
+  font: 600 1rem/1.2 var(--corpo);
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.18s;
+}
+.botao:hover {
+  background: var(--vermelho-escuro);
+  color: #fff;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+  margin-top: 32px;
+}
+.acoes > a:not(.botao) {
+  padding-block: 10px;
+  font-weight: 600;
+}
+
+/* Topo */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--creme);
+  border-bottom: 1px solid var(--linha);
+}
+.topo-linha {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 84px;
+  flex-wrap: wrap;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--carvao);
+  text-decoration: none;
+  margin-right: auto;
+}
+.marca:hover {
+  color: var(--carvao);
+}
+.marca span {
+  font: 600 1.2rem/1.15 var(--titulo);
+}
+.marca small {
+  display: block;
+  font: 400 0.85rem/1.3 var(--corpo);
+  color: var(--cinza);
+}
+.topo nav {
+  display: flex;
+  gap: 26px;
+}
+.topo nav a {
+  color: var(--carvao);
+  text-decoration: none;
+  font-size: 0.975rem;
+  font-weight: 500;
+  padding-block: 12px;
+}
+.topo nav a:hover,
+.topo nav a[aria-current] {
+  color: var(--vermelho);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+.botao-topo {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+}
+.abre-menu {
+  display: none;
+  min-height: 44px;
+  min-width: 76px;
+  background: none;
+  border: 1px solid var(--carvao);
+  border-radius: 3px;
+  font: 600 1rem var(--corpo);
+  color: var(--carvao);
+  cursor: pointer;
+}
+.zap-fixo {
+  display: none;
+}
+
+/* Abertura da página inicial */
+.abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  min-height: min(max(720px, 44vw), calc(100vh - 85px));
+}
+.abertura-texto {
+  align-self: center;
+  padding: 56px clamp(32px, 5vw, 80px) 56px max(20px, calc((100vw - 1180px) / 2));
+}
+.abertura-texto .intro {
+  margin-top: 24px;
+}
+.abertura-foto {
+  position: relative;
+}
+.abertura-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.legenda {
+  margin-top: 36px;
+  font-size: 0.95rem;
+  color: var(--cinza);
+}
+
+/* Crédito rural em destaque */
+.duas {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(36px, 6vw, 96px);
+}
+.duas .intro {
+  margin-top: 20px;
+}
+.duas .sub {
+  margin: 36px 0 10px;
+}
+.situacoes li {
+  border-top: 1px solid var(--linha-escura);
+}
+.situacoes li:last-child {
+  border-bottom: 1px solid var(--linha-escura);
+}
+.situacoes a {
+  display: block;
+  padding: 18px 0;
+  text-decoration: none;
+}
+.situacoes strong {
+  display: block;
+  font: 600 1.2rem/1.35 var(--titulo);
+}
+.situacoes span {
+  font-size: 0.975rem;
+  color: var(--claro);
+}
+.situacoes a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.faixa-foto {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+
+/* Áreas, artigos e etapas */
+.lista-areas {
+  columns: 2;
+  column-gap: clamp(36px, 6vw, 96px);
+  margin-top: 44px;
+}
+.lista-areas li {
+  break-inside: avoid;
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--linha);
+}
+.lista-areas h3 {
+  margin-bottom: 6px;
+}
+.lista-areas p {
+  color: var(--cinza);
+}
+.retrato {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.retrato h1,
+.retrato h2 {
+  margin-bottom: 22px;
+}
+.etapas {
+  counter-reset: e;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-top: 44px;
+}
+.etapas li {
+  counter-increment: e;
+}
+.etapas li::before {
+  content: counter(e);
+  display: block;
+  font: 600 2.4rem/1 var(--titulo);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--carvao);
+}
+.etapas h3 {
+  margin-bottom: 8px;
+}
+.etapas p {
+  color: var(--cinza);
+  font-size: 1rem;
+}
+.topo-secao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px 32px;
+}
+.topo-secao a {
+  font-weight: 600;
+  padding-block: 8px;
+}
+
+/* Páginas internas */
+.cabeca {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+.cabeca .intro {
+  margin-top: 22px;
+}
+.passos {
+  counter-reset: p;
+}
+.passos li {
+  counter-increment: p;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  padding: 14px 0;
+  border-top: 1px solid var(--linha);
+}
+.passos li::before {
+  content: counter(p);
+  font: 600 1.6rem/1.2 var(--titulo);
+}
+.marcada li {
+  position: relative;
+  padding: 9px 0 9px 24px;
+}
+.marcada li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.35em;
+  width: 11px;
+  height: 2px;
+  background: currentColor;
+}
+.tres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  margin-top: 40px;
+}
+.tres h3 {
+  margin-bottom: 10px;
+}
+.perguntas {
+  border-bottom: 1px solid var(--linha);
+}
+h2 + .perguntas {
+  margin-top: 32px;
+}
+.perguntas details {
+  border-top: 1px solid var(--linha);
+  padding-bottom: 0;
+}
+.perguntas details[open] {
+  padding-bottom: 28px;
+}
+.perguntas summary {
+  cursor: pointer;
+  padding: 18px 44px 18px 0;
+  font-weight: 600;
+  position: relative;
+  list-style: none;
+}
+.perguntas summary::-webkit-details-marker {
+  display: none;
+}
+.perguntas summary::after {
+  content: '+';
+  position: absolute;
+  right: 6px;
+  top: 14px;
+  font: 400 1.6rem/1.3 var(--corpo);
+}
+.perguntas details[open] summary::after {
+  content: '−';
+}
+.perguntas summary strong {
+  display: block;
+  font: 600 1.25rem/1.35 var(--titulo);
+}
+.perguntas summary span {
+  font-weight: 400;
+  font-size: 0.975rem;
+  color: var(--cinza);
+}
+.perguntas summary:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.perguntas .sub {
+  margin: 26px 0 8px;
+  font-size: 1.15rem;
+}
+h2 + .contatos {
+  margin-top: 0;
+}
+.lateral {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.areia .perguntas,
+.areia .perguntas details,
+.areia .passos li,
+.areia .contatos div {
+  border-color: #b9aa96;
+}
+.fim-lista {
+  margin-top: 24px;
+}
+.prosa a {
+  overflow-wrap: anywhere;
+}
+.prosa h2 {
+  font-size: 1.5rem;
+  margin: 2em 0 0.6em;
+}
+.foto-pendente {
+  display: flex;
+  align-items: end;
+  padding: 24px;
+  background: #d9cab6;
+  color: var(--carvao);
+  width: 100%;
+}
+.foto-pendente p {
+  font-size: 0.95rem;
+  max-width: 46ch;
+}
+.foto-pendente strong {
+  display: block;
+}
+
+/* Contato */
+.contatos {
+  margin-top: 32px;
+}
+.contatos div {
+  padding: 16px 0;
+  border-top: 1px solid var(--linha);
+}
+.contatos dt {
+  font-weight: 600;
+}
+.contatos dd {
+  margin: 2px 0 0;
+}
+.contatos a {
+  display: inline-block;
+  padding-block: 6px;
+  overflow-wrap: anywhere;
+}
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--areia);
+  align-self: start;
+}
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  font: 400 1rem/1.5 var(--corpo);
+  color: var(--carvao);
+  background: #fff;
+  border: 1px solid #857a6c;
+  border-radius: 3px;
+}
+textarea {
+  resize: vertical;
+}
+.dica {
+  font-size: 0.925rem;
+  color: var(--cinza);
+}
+.mapa {
+  margin-top: 24px;
+}
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0;
+}
+
+/* Rodapé */
+.rodape {
+  background: var(--carvao);
+  color: var(--creme);
+  padding-block: 64px 40px;
+}
+.rodape a {
+  color: var(--creme);
+}
+.rodape :focus-visible {
+  outline-color: var(--creme);
+}
+.rodape-linha {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: 40px;
+}
+.rodape-nome {
+  font: 600 1.35rem/1.3 var(--titulo);
+  margin-bottom: 8px;
+}
+.rodape address {
+  font-style: normal;
+}
+.rodape address a {
+  display: inline-block;
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+.rodape nav a {
+  display: block;
+  padding-block: 5px;
+  width: fit-content;
+}
+.rodape-aviso {
+  margin-top: 48px;
+  font-size: 0.925rem;
+  color: var(--claro);
+  max-width: none;
+}
+
+@media (max-width: 1060px) {
+  .topo-linha {
+    gap: 12px;
+    min-height: 72px;
+  }
+  .abre-menu {
+    display: block;
+  }
+  .topo nav {
+    display: none;
+    order: 5;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 14px;
+  }
+  .abre-menu[aria-expanded='true'] + nav {
+    display: flex;
+  }
+  .topo nav a {
+    padding: 13px 0;
+    border-top: 1px solid var(--linha);
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 800px) {
+  /* No celular o botão fixo já faz esse papel */
+  .zap-conteudo {
+    display: none;
+  }
+  /* Separado de propósito: navegador antigo que não conhece :has ignora só esta regra */
+  .acoes:has(> .zap-conteudo:only-child) {
+    display: none;
+  }
+  .lateral {
+    position: static;
+  }
+  .botao-topo {
+    display: none;
+  }
+  .abertura,
+  .duas,
+  .retrato,
+  .tres,
+  .rodape-linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .abertura {
+    min-height: 0;
+  }
+  .abertura-texto {
+    padding-inline: 20px;
+  }
+  .lista-areas {
+    columns: 1;
+  }
+  .etapas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .etapas li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 18px 0;
+    border-top: 1px solid var(--linha);
+  }
+  .etapas li::before {
+    grid-row: span 2;
+    border: 0;
+    font-size: 1.8rem;
+    margin: 0;
+    padding: 0;
+  }
+  .retrato img {
+    width: 100%;
+  }
+  /* Barra do WhatsApp sempre ao alcance do polegar, sem cobrir o rodapé */
+  .zap-fixo {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 15;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--vermelho);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-top: 1px solid var(--creme);
+  }
+  .zap-fixo:hover {
+    background: var(--vermelho-escuro);
+    color: #fff;
+  }
+  .zap-fixo:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* No celular o retrato abre a página; o texto vem logo abaixo */
+  .abertura-foto {
+    width: 100%;
+    order: -1;
+    min-height: 280px; /* reserva para navegador sem aspect-ratio */
+    aspect-ratio: 5 / 4;
+    max-height: 480px;
+  }
+  .abertura-foto img {
+    object-position: 50% 14%;
+  }
+  .abertura-texto {
+    padding-block: 28px 44px;
+  }
+  .abertura-texto .intro {
+    margin-top: 16px;
+  }
+  .legenda {
+    margin-top: 24px;
+  }
+}
+/* Tablet e celular deitado: foto ao lado do texto, em proporção fixa para não cortar o rosto */
+@media (min-width: 600px) and (max-width: 1060px) {
+  .abertura {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    min-height: 0;
+  }
+  .abertura-foto {
+    order: 0;
+    align-self: end;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    max-height: none;
+  }
+}
+@media (min-width: 600px) and (max-width: 800px) {
+  .retrato {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 32px;
+  }
+}
+/* Celular deitado: o topo rola junto para sobrar tela */
+@media (max-height: 480px) {
+  html {
+    scroll-padding-top: 16px;
+  }
+  .topo,
+  .lateral {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+@media print {
+  .topo,
+  .zap-fixo,
+  .botao {
+    display: none;
+  }
+}
